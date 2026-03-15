@@ -1,0 +1,88 @@
+@if (!product) {
+  <div class="detail detail--error">
+    <div class="container">
+      <p class="detail__not-found">Produit introuvable.</p>
+      <a routerLink="/" class="detail__back">Retour à l’accueil</a>
+    </div>
+  </div>
+} @else {
+  <main class="detail">
+    <div class="container">
+      <a routerLink="/" class="detail__breadcrumb">← Collection</a>
+
+      <article class="detail__main">
+        <div class="detail__gallery">
+          <img
+            [src]="selectedImage() || product.image"
+            [alt]="product.name"
+            class="detail__image"
+            loading="eager" />
+          @if (galleryImages.length) {
+            <div class="detail__thumbs">
+              @for (img of galleryImages; track img; let i = $index) {
+                <button
+                  type="button"
+                  class="detail__thumb"
+                  [class.detail__thumb--active]="(selectedImage() || product.image) === img"
+                  (click)="setSelectedImage(img)"
+                  [attr.aria-label]="'Voir image ' + (i + 1)">
+                  <img [src]="img" [alt]="product.name + ' - vue ' + (i + 1)" loading="lazy" />
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="detail__info">
+          <span class="detail__category">{{ categoryLabel(product.category) }}</span>
+          <h1 class="detail__title">{{ product.name }}</h1>
+          <p class="detail__price">{{ product.price }} <span>{{ product.currency }}</span></p>
+
+          @if (product.description) {
+            <p class="detail__description">{{ product.description }}</p>
+          }
+
+          @if (product.features && product.features.length) {
+            <ul class="detail__features">
+              @for (feature of product.features; track feature) {
+                <li class="detail__feature">
+                  <span class="detail__feature-icon" aria-hidden="true">✓</span>
+                  {{ feature }}
+                </li>
+              }
+            </ul>
+          }
+
+          <a
+            [href]="getWhatsAppUrl()"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="detail__cta">
+            Commander sur WhatsApp
+          </a>
+        </div>
+      </article>
+
+      @if (similarProducts.length) {
+        <section class="detail__similar">
+          <h2 class="detail__similar-title">Produits similaires</h2>
+          <div class="detail__similar-grid">
+            @for (item of similarProducts; track item.id) {
+              <a [routerLink]="['/produit', item.id]" class="detail__similar-card">
+                <div class="detail__similar-image-wrap">
+                  <img
+                    [src]="item.image"
+                    [alt]="item.name"
+                    class="detail__similar-image"
+                    loading="lazy" />
+                </div>
+                <h3 class="detail__similar-name">{{ item.name }}</h3>
+                <p class="detail__similar-price">{{ item.price }} {{ item.currency }}</p>
+              </a>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  </main>
+}

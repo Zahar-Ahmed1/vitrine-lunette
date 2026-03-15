@@ -1,0 +1,36 @@
+<header
+  class="navbar"
+  [class.navbar--scrolled]="isScrolled()"
+  [class.navbar--open]="isMenuOpen()">
+  <div class="navbar__inner container">
+    <a routerLink="/" class="navbar__logo">LUNETTE</a>
+
+    <div
+      class="navbar__backdrop"
+      [class.navbar__backdrop--open]="isMenuOpen()"
+      (click)="closeMenu()"
+      role="button"
+      [attr.aria-hidden]="!isMenuOpen()"
+      aria-label="Fermer le menu"></div>
+    <nav class="navbar__nav" [class.navbar__nav--open]="isMenuOpen()">
+      @for (link of navLinks; track link.route) {
+        <a
+          [routerLink]="link.route"
+          [fragment]="link.fragment"
+          class="navbar__link"
+          (click)="closeMenu()">{{ link.label }}</a>
+      }
+    </nav>
+
+    <button
+      type="button"
+      class="navbar__toggle"
+      [attr.aria-expanded]="isMenuOpen()"
+      [attr.aria-label]="isMenuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+      (click)="toggleMenu()">
+      <span class="navbar__toggle-bar"></span>
+      <span class="navbar__toggle-bar"></span>
+      <span class="navbar__toggle-bar"></span>
+    </button>
+  </div>
+</header>

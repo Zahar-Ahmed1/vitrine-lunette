@@ -1,0 +1,38 @@
+<section class="featured fade-up" id="collection" appScrollReveal>
+  <div class="container">
+    <h2 class="featured__heading fade-up" appScrollReveal>Produit vedette</h2>
+
+    <article class="featured__card" @fadeUp>
+      <div class="featured__image-wrap">
+        <img
+          [src]="product.image"
+          [alt]="product.name"
+          class="featured__image"
+          loading="lazy" />
+      </div>
+
+      <div class="featured__body">
+        <h3 class="featured__name">{{ product.name }}</h3>
+        <p class="featured__price">{{ product.price }} <span>{{ product.currency }}</span></p>
+
+        <ul class="featured__features">
+          @for (feature of product.features; track feature) {
+            <li class="featured__feature">
+              <span class="featured__feature-icon" aria-hidden="true">✓</span>
+              {{ feature }}
+            </li>
+          }
+        </ul>
+
+        <div class="featured__actions">
+          <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="featured__btn featured__btn--primary">
+            Commander sur WhatsApp
+          </a>
+          <a href="#contact" class="featured__btn featured__btn--secondary">
+            Voir les détails
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+<section class="testimonials fade-up" id="about" appScrollReveal>
+  <div class="container">
+    <h2 class="testimonials__heading">Ils nous font confiance</h2>
+
+    <div class="testimonials__slider">
+      <div class="testimonials__content" [@slide]="currentIndex()">
+        <blockquote class="testimonials__quote">
+          « {{ current.quote }} »
+        </blockquote>
+        <footer class="testimonials__author">
+          <strong>{{ current.author }}</strong>
+          <span>{{ current.location }}</span>
+        </footer>
+      </div>
+
+      <div class="testimonials__nav">
+        <button type="button" class="testimonials__btn" aria-label="Témoignage précédent" (click)="prev()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <div class="testimonials__dots">
+          @for (t of testimonials; track t.author; let i = $index) {
+            <button
+              type="button"
+              class="testimonials__dot"
+              [class.testimonials__dot--active]="currentIndex() === i"
+              [attr.aria-label]="'Témoignage ' + (i + 1)"
+              (click)="goTo(i)">
+            </button>
+          }
+        </div>
+        <button type="button" class="testimonials__btn" aria-label="Témoignage suivant" (click)="next()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

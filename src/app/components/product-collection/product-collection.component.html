@@ -1,0 +1,42 @@
+<section class="collection fade-up" id="collection" appScrollReveal>
+  <div class="container">
+    <div class="collection__filters">
+      @for (filter of filters; track filter.value) {
+        <button
+          type="button"
+          class="collection__filter-btn"
+          [class.collection__filter-btn--active]="activeFilter() === filter.value"
+          (click)="setFilter(filter.value)">
+          {{ filter.label }}
+        </button>
+      }
+    </div>
+
+    <div class="collection__grid">
+      @for (product of filteredProducts(); track product.id) {
+        <article class="collection__card">
+          <a [routerLink]="['/produit', product.id]" class="collection__card-link">
+            <div class="collection__card-image-wrap">
+              <img
+                [src]="product.image"
+                [alt]="product.name"
+                class="collection__card-image"
+                loading="lazy" />
+            </div>
+            <h3 class="collection__card-name">{{ product.name }}</h3>
+            <span class="collection__card-category">{{ categorySlug(product.category) }}</span>
+            <p class="collection__card-price">{{ product.price }} {{ product.currency }}</p>
+          </a>
+          <div class="collection__card-footer">
+            <a [routerLink]="['/produit', product.id]" class="collection__card-cta" aria-label="Voir les détails - {{ product.name }}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
