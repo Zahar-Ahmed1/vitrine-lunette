@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { trigger, transition, style, animate } from '@angular/animations';
+import { GuaranteesComponent } from '../guarantees/guarantees.component';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, GuaranteesComponent],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
   animations: [
